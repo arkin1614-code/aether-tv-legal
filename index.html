@@ -11,6 +11,7 @@
     --bg: #ffffff;
     --accent: #0066cc;
     --hairline: #e5e5e7;
+    --chip-bg: #f5f5f7;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -19,6 +20,7 @@
       --bg: #000000;
       --accent: #2997ff;
       --hairline: #2c2c2e;
+      --chip-bg: #1c1c1e;
     }
   }
   * { box-sizing: border-box; }
@@ -30,6 +32,49 @@
     background: var(--bg);
     line-height: 1.6;
     font-size: 17px;
+  }
+  .lang-bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .lang-bar-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .brand-sub {
+    color: var(--muted);
+    font-weight: 400;
+    margin-left: 6px;
+  }
+  select.lang-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background: var(--chip-bg);
+    color: var(--fg);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    padding: 6px 30px 6px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%236e6e73' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
   }
   main {
     max-width: 720px;
@@ -50,7 +95,8 @@
     padding-top: 24px;
     border-top: 1px solid var(--hairline);
   }
-  h2:first-of-type { border-top: 0; padding-top: 0; }
+  main > h2:first-of-type,
+  #content > h2:first-of-type { border-top: 0; padding-top: 0; }
   h3 {
     font-size: 18px;
     font-weight: 600;
@@ -92,7 +138,7 @@
     border-radius: 4px;
     font-size: 14px;
   }
-  footer {
+  footer.legal {
     margin-top: 64px;
     padding-top: 24px;
     border-top: 1px solid var(--hairline);
@@ -102,7 +148,37 @@
 </style>
 </head>
 <body>
+
+<div class="lang-bar">
+  <div class="lang-bar-inner">
+    <div class="brand">Aether TV<span class="brand-sub">Privacy</span></div>
+    <select id="langSelect" class="lang-select" aria-label="Language">
+      <option value="en">English</option>
+      <option value="zh">简体中文</option>
+      <option value="zh_TW">繁體中文</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+      <option value="es">Español</option>
+      <option value="fr">Français</option>
+      <option value="de">Deutsch</option>
+      <option value="it">Italiano</option>
+      <option value="pt">Português</option>
+      <option value="nl">Nederlands</option>
+      <option value="ru">Русский</option>
+      <option value="pl">Polski</option>
+      <option value="tr">Türkçe</option>
+      <option value="el">Ελληνικά</option>
+      <option value="cs">Čeština</option>
+      <option value="da">Dansk</option>
+      <option value="fi">Suomi</option>
+      <option value="nb">Norsk bokmål</option>
+      <option value="sv">Svenska</option>
+    </select>
+  </div>
+</div>
+
 <main>
+<div id="content">
   <h1>Privacy Policy</h1>
   <p class="updated">Aether TV · Last updated: June 13, 2026</p>
 
@@ -255,10 +331,56 @@
     <a href="mailto:arkin1614@gmail.com">arkin1614@gmail.com</a>
   </p>
 
-  <footer>
+  <footer class="legal">
     &copy; 2026 Aether TV. Aether TV is not affiliated with Apple Inc. &ldquo;Apple TV&rdquo; and &ldquo;tvOS&rdquo;
     are trademarks of Apple Inc., registered in the U.S. and other countries.
   </footer>
+</div>
 </main>
+
+<script src="translations.js"></script>
+<script>
+(function () {
+  var SUPPORTED = ['en','zh','zh_TW','ja','ko','es','fr','de','it','pt','nl','ru','pl','tr','el','cs','da','fi','nb','sv'];
+
+  function pickLang() {
+    var p = new URLSearchParams(location.search).get('lang');
+    if (p && SUPPORTED.indexOf(p) !== -1) return p;
+    var saved = null;
+    try { saved = localStorage.getItem('aether-lang'); } catch (e) {}
+    if (saved && SUPPORTED.indexOf(saved) !== -1) return saved;
+    var nav = (navigator.language || 'en').replace('-', '_');
+    if (SUPPORTED.indexOf(nav) !== -1) return nav;
+    var base = nav.split('_')[0];
+    if (SUPPORTED.indexOf(base) !== -1) return base;
+    if (nav === 'zh_HK' || nav === 'zh_MO') return 'zh_TW';
+    return 'en';
+  }
+
+  function applyLang(lang) {
+    var content = document.getElementById('content');
+    var t = (window.AETHER_TRANSLATIONS && window.AETHER_TRANSLATIONS[lang]) || null;
+    if (lang !== 'en' && t) {
+      content.innerHTML = t.html;
+      document.title = t.title;
+    }
+    document.documentElement.lang = lang.replace('_', '-');
+    var sel = document.getElementById('langSelect');
+    if (sel && sel.value !== lang) sel.value = lang;
+  }
+
+  var lang = pickLang();
+  applyLang(lang);
+
+  document.getElementById('langSelect').addEventListener('change', function (e) {
+    var v = e.target.value;
+    try { localStorage.setItem('aether-lang', v); } catch (err) {}
+    var url = new URL(location.href);
+    url.searchParams.set('lang', v);
+    location.href = url.toString();
+  });
+})();
+</script>
+
 </body>
 </html>
