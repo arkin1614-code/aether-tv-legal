@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy – Aether TV</title>
+<style>
+  :root {
+    --fg: #1d1d1f;
+    --muted: #6e6e73;
+    --bg: #ffffff;
+    --accent: #0066cc;
+    --hairline: #e5e5e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #f5f5f7;
+      --muted: #a1a1a6;
+      --bg: #000000;
+      --accent: #2997ff;
+      --hairline: #2c2c2e;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 40px 0 12px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hairline);
+  }
+  h2:first-of-type { border-top: 0; padding-top: 0; }
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 24px 0 8px;
+  }
+  p, li { color: var(--fg); }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .updated {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 32px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 15px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--hairline);
+    vertical-align: top;
+  }
+  th {
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--hairline);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hairline);
+    color: var(--muted);
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Aether TV · Last updated: June 13, 2026</p>
+
+  <p>
+    This Privacy Policy describes how Aether TV (&ldquo;the App&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) handles
+    information when you use our mobile application. Aether TV is an independent third-party remote control
+    application for Apple TV devices and is not affiliated with, endorsed by, or sponsored by Apple Inc.
+  </p>
+
+  <h2>1. Summary</h2>
+  <ul>
+    <li>We do <strong>not</strong> require you to create an account.</li>
+    <li>We do <strong>not</strong> sell your personal information.</li>
+    <li>Pairing credentials for your Apple TV are stored <strong>only on your device</strong> (iOS Keychain / Android Keystore) and are never transmitted to us.</li>
+    <li>All communication with your Apple TV happens <strong>directly over your local network</strong>; no remote server is involved.</li>
+    <li>We use Firebase (Crashlytics &amp; Analytics) and RevenueCat to keep the app stable and to manage subscriptions.</li>
+  </ul>
+
+  <h2>2. Information We Collect</h2>
+
+  <h3>2.1 Information stored only on your device</h3>
+  <p>
+    The App stores Apple TV pairing credentials (long-term Ed25519 keys negotiated during Pair-Setup) in the
+    operating system&rsquo;s secure storage (iOS Keychain or Android Keystore). These credentials never leave your
+    device and are not accessible to us.
+  </p>
+
+  <h3>2.2 Information collected automatically by third-party SDKs</h3>
+  <p>To operate, improve, and monetize the App, we integrate the following third-party SDKs:</p>
+  <table>
+    <thead>
+      <tr><th>Provider</th><th>Purpose</th><th>Data categories</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Google Firebase Crashlytics</td>
+        <td>Crash diagnostics</td>
+        <td>Crash stack traces, device model, OS version, app version, installation ID</td>
+      </tr>
+      <tr>
+        <td>Google Firebase Analytics</td>
+        <td>Usage analytics (aggregated)</td>
+        <td>Anonymous app events, device model, OS version, country, language, IP address (truncated)</td>
+      </tr>
+      <tr>
+        <td>RevenueCat</td>
+        <td>Subscription management</td>
+        <td>Anonymous user ID, purchase receipts, entitlement status</td>
+      </tr>
+      <tr>
+        <td>Google Play Billing</td>
+        <td>In-app purchases</td>
+        <td>Purchase tokens (Google account-linked; handled by Google)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    These services may process your data in accordance with their own privacy policies:
+    <a href="https://firebase.google.com/support/privacy">Firebase</a>,
+    <a href="https://www.revenuecat.com/privacy">RevenueCat</a>,
+    <a href="https://policies.google.com/privacy">Google Play</a>.
+  </p>
+
+  <h3>2.3 Information we do NOT collect</h3>
+  <ul>
+    <li>Your name, email address, or phone number.</li>
+    <li>Your precise or approximate location.</li>
+    <li>Your contacts, photos, microphone, or camera data.</li>
+    <li>Network identifiers of devices on your local network beyond what is required for the App to function (i.e. Apple TV addresses you explicitly pair with).</li>
+  </ul>
+
+  <h2>3. How We Use Information</h2>
+  <ul>
+    <li>To deliver the App&rsquo;s core functionality (controlling your paired Apple TV).</li>
+    <li>To diagnose crashes and improve stability.</li>
+    <li>To understand aggregate usage patterns and prioritize features.</li>
+    <li>To manage in-app subscriptions and entitlements.</li>
+  </ul>
+  <p>
+    We do <strong>not</strong> use your information for advertising, profiling, or any automated decision-making
+    that produces legal or similarly significant effects.
+  </p>
+
+  <h2>4. Local Network Access</h2>
+  <p>
+    The App uses your local Wi-Fi network to discover Apple TV devices via mDNS and to communicate with them
+    using Apple&rsquo;s Companion protocol. This communication is strictly peer-to-peer and never traverses our
+    servers (we do not operate any backend servers for this functionality).
+  </p>
+
+  <h2>5. Data Sharing</h2>
+  <p>
+    We do not sell, rent, or share your personal information with third parties for their own marketing
+    purposes. We share data only with the service providers listed in section 2.2, solely so they can perform
+    services on our behalf.
+  </p>
+
+  <h2>6. Data Retention</h2>
+  <ul>
+    <li><strong>On-device pairing credentials</strong>: retained until you remove the paired Apple TV in the App, or uninstall the App.</li>
+    <li><strong>Crash &amp; analytics data</strong>: retained according to Firebase&rsquo;s default retention (up to 14 months for Analytics; ~90 days for Crashlytics).</li>
+    <li><strong>Subscription records</strong>: retained for as long as required by Google Play and applicable accounting law.</li>
+  </ul>
+
+  <h2>7. Your Rights</h2>
+  <p>Depending on your jurisdiction (e.g. GDPR in the EU, CCPA in California), you may have the right to:</p>
+  <ul>
+    <li>Access the personal data we hold about you.</li>
+    <li>Request correction or deletion of your data.</li>
+    <li>Object to or restrict certain processing.</li>
+    <li>Withdraw consent at any time (e.g. by uninstalling the App).</li>
+  </ul>
+  <p>
+    To exercise these rights, contact us at the email address below. To request deletion of analytics and
+    crash data associated with your device, send an email with the subject line &ldquo;Data Deletion Request&rdquo;
+    and we will process it within 30 days.
+  </p>
+
+  <h2>8. Children&rsquo;s Privacy</h2>
+  <p>
+    Aether TV is not directed to children under the age of 13 (or the equivalent minimum age in your
+    jurisdiction). We do not knowingly collect personal information from children. If you believe a child
+    has provided us with personal information, please contact us and we will delete it.
+  </p>
+
+  <h2>9. Security</h2>
+  <p>
+    All communication between the App and your Apple TV is end-to-end encrypted using ChaCha20-Poly1305 with
+    keys derived via Pair-Setup (SRP-6a) and Pair-Verify (Curve25519 ECDH + Ed25519). Communication with
+    third-party services (Firebase, RevenueCat, Google Play) is encrypted in transit using TLS.
+  </p>
+
+  <h2>10. International Data Transfers</h2>
+  <p>
+    Our third-party processors (Google, RevenueCat) may process data in the United States or other countries.
+    Where required by law, these providers rely on Standard Contractual Clauses or equivalent safeguards for
+    cross-border transfers.
+  </p>
+
+  <h2>11. Changes to This Policy</h2>
+  <p>
+    We may update this Privacy Policy from time to time. When we do, we will revise the &ldquo;Last updated&rdquo;
+    date at the top of this page. Material changes will be highlighted within the App or via the Google Play
+    store listing.
+  </p>
+
+  <h2>12. Contact</h2>
+  <p>
+    If you have questions about this Privacy Policy or how we handle your data, contact us at:
+    <a href="mailto:arkin1614@gmail.com">arkin1614@gmail.com</a>
+  </p>
+
+  <footer>
+    &copy; 2026 Aether TV. Aether TV is not affiliated with Apple Inc. &ldquo;Apple TV&rdquo; and &ldquo;tvOS&rdquo;
+    are trademarks of Apple Inc., registered in the U.S. and other countries.
+  </footer>
+</main>
+</body>
+</html>
